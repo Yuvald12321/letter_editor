@@ -51,7 +51,12 @@ class LetterEditor(ctk.CTk):
             self.file_label.configure(text="")
 
     def open_button_func(self):
-        path = filedialog.askopenfilename(filetypes=[("Letter File", "*.txt"), ("All Files", "*.*")])
+        path = filedialog.askopenfilename(filetypes=[
+            ("Letter File", "*.txt"),
+            ("Letter File", "*.let"),
+            ("Letter File", "*.letter"),
+            ("All Files", "*.*")
+        ])
         if path:
             self.path = Path(path)
             self.textbox.delete("1.0", "end-1c")
@@ -66,7 +71,16 @@ class LetterEditor(ctk.CTk):
         else:
             name = ctk.CTkInputDialog(title="Save", text="Enter file name").get_input()
             if name:
-                file = filedialog.asksaveasfilename(initialfile=name, defaultextension=".txt", filetypes=[("Letter File", "*.txt"), ("All Files", "*.*")])
+                file = filedialog.asksaveasfilename(
+                    initialfile=name,
+                    defaultextension=".txt",
+                    filetypes=[
+                        ("Letter File", "*.txt"),
+                        ("Letter File", "*.let"),
+                        ("Letter File", "*.letter"),
+                        ("All Files", "*.*")
+                    ]
+                )
                 if file:
                     self.path = Path(file)
                     self.path.write_text(self.textbox.get("1.0", "end-1c"), encoding="utf-8")
