@@ -1,5 +1,5 @@
 {
-  "name": "The letter editor web",
+  "name": "Letter Editor Web",
   "short_name": "Letter Editor",
   "start_url": "./index.html",
   "scope": "./",
@@ -14,7 +14,7 @@
     },
     {
       "src": "logo.png",
-      "sizes": "512x512",
+      "sizes": "746x746",
       "type": "image/png"
     }
   ]
