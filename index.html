@@ -1,709 +1,658 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Letter Editor Web</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letter Editor Web</title>
 
-  <!-- Load Roboto font to match CustomTkinter Windows/Linux default -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <style>
-    /* =========================================================================
-       CustomTkinter blue.json Theme Variables
-       Exact RGB hex conversions for Tcl/Tk grayXX values
-       ========================================================================= */
-    :root,
-    [data-theme="light"] {
-      --ctk-bg: #EBEBEB;                    /* gray92 */
-      --ctk-frame-bg: #DBDBDB;              /* gray86 */
-      --ctk-btn-bg: #3B8ED0;
-      --ctk-btn-hover: #36719F;
-      --ctk-btn-text: #DCE4EE;
-      --ctk-label-text: #1A1A1A;            /* gray10 */
+    <style>
+      :root,
+      [data-theme="light"] {
+        --ctk-bg: #ebebeb;
+        --ctk-frame-bg: #dbdbdb;
+        --ctk-btn-bg: #3b8ed0;
+        --ctk-btn-hover: #36719f;
+        --ctk-btn-text: #dce4ee;
+        --ctk-label-text: #1a1a1a;
 
-      --ctk-seg-bg: #979DA2;
-      --ctk-seg-selected: #3B8ED0;
-      --ctk-seg-selected-hover: #36719F;
-      --ctk-seg-unselected: #979DA2;
-      --ctk-seg-unselected-hover: #B3B3B3;  /* gray70 */
-      --ctk-seg-text: #DCE4EE;
+        --ctk-seg-bg: #979da2;
+        --ctk-seg-selected: #3b8ed0;
+        --ctk-seg-selected-hover: #36719f;
+        --ctk-seg-unselected: #979da2;
+        --ctk-seg-unselected-hover: #b3b3b3;
+        --ctk-seg-text: #dce4ee;
 
-      --ctk-textbox-bg: #F9F9FA;
-      --ctk-textbox-text: #1A1A1A;          /* gray10 */
+        --ctk-textbox-bg: #f9f9fa;
+        --ctk-textbox-text: #1a1a1a;
 
-      --ctk-entry-bg: #F9F9FA;
-      --ctk-entry-border: #979DA2;
-      --ctk-entry-text: #1A1A1A;            /* gray10 */
-      --ctk-entry-placeholder: #858585;     /* gray52 */
+        --ctk-entry-bg: #f9f9fa;
+        --ctk-entry-border: #979da2;
+        --ctk-entry-text: #1a1a1a;
+        --ctk-entry-placeholder: #858585;
 
-      --ctk-scroll-thumb: #8C8C8C;          /* gray55 */
-      --ctk-scroll-thumb-hover: #666666;    /* gray40 */
+        --ctk-scroll-thumb: #8c8c8c;
+        --ctk-scroll-thumb-hover: #666666;
 
-      --ctk-modal-backdrop: rgba(0, 0, 0, 0.35);
-      --ctk-modal-border: #C8C8C8;
-    }
+        --ctk-modal-backdrop: rgba(0, 0, 0, 0.35);
+        --ctk-modal-border: #c8c8c8;
+      }
 
-    [data-theme="dark"] {
-      --ctk-bg: #242424;                    /* gray14 */
-      --ctk-frame-bg: #2B2B2B;              /* gray17 */
-      --ctk-btn-bg: #1F6AA5;
-      --ctk-btn-hover: #144870;
-      --ctk-btn-text: #DCE4EE;
-      --ctk-label-text: #DCE4EE;
+      [data-theme="dark"] {
+        --ctk-bg: #242424;
+        --ctk-frame-bg: #2b2b2b;
+        --ctk-btn-bg: #1f6aa5;
+        --ctk-btn-hover: #144870;
+        --ctk-btn-text: #dce4ee;
+        --ctk-label-text: #dce4ee;
 
-      --ctk-seg-bg: #4A4A4A;                /* gray29 */
-      --ctk-seg-selected: #1F6AA5;
-      --ctk-seg-selected-hover: #144870;
-      --ctk-seg-unselected: #4A4A4A;        /* gray29 */
-      --ctk-seg-unselected-hover: #696969;  /* gray41 */
-      --ctk-seg-text: #DCE4EE;
+        --ctk-seg-bg: #4a4a4a;
+        --ctk-seg-selected: #1f6aa5;
+        --ctk-seg-selected-hover: #144870;
+        --ctk-seg-unselected: #4a4a4a;
+        --ctk-seg-unselected-hover: #696969;
+        --ctk-seg-text: #dce4ee;
 
-      --ctk-textbox-bg: #1D1E1E;
-      --ctk-textbox-text: #DCE4EE;
+        --ctk-textbox-bg: #1d1e1e;
+        --ctk-textbox-text: #dce4ee;
 
-      --ctk-entry-bg: #343638;
-      --ctk-entry-border: #565B5E;
-      --ctk-entry-text: #DCE4EE;
-      --ctk-entry-placeholder: #9E9E9E;     /* gray62 */
+        --ctk-entry-bg: #343638;
+        --ctk-entry-border: #565b5e;
+        --ctk-entry-text: #dce4ee;
+        --ctk-entry-placeholder: #9e9e9e;
 
-      --ctk-scroll-thumb: #696969;          /* gray41 */
-      --ctk-scroll-thumb-hover: #878787;    /* gray53 */
+        --ctk-scroll-thumb: #696969;
+        --ctk-scroll-thumb-hover: #878787;
 
-      --ctk-modal-backdrop: rgba(0, 0, 0, 0.55);
-      --ctk-modal-border: #3E3E3E;
-    }
+        --ctk-modal-backdrop: rgba(0, 0, 0, 0.55);
+        --ctk-modal-border: #3e3e3e;
+      }
 
-    /* =========================================================================
-       Global Reset & Window Layout (CTk)
-       ========================================================================= */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      background-color: var(--ctk-bg);
-      color: var(--ctk-label-text);
-      font-family: 'Roboto', 'SF Display', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px;
-      font-weight: 400;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
-    }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background-color: var(--ctk-bg);
+        color: var(--ctk-label-text);
+        font-family:
+          "Roboto",
+          "SF Display",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        display: flex;
+        flex-direction: column;
+        user-select: none;
+      }
 
-    /* =========================================================================
-       Top Bar (CTkFrame)
-       Matches: grid(column=0, row=0, sticky="ew", padx=10, pady=(10, 0))
-       ========================================================================= */
-    .top-bar {
-      margin: 10px 10px 0 10px;
-      padding: 5px;
-      background-color: var(--ctk-frame-bg);
-      border-radius: 6px;
-      border: none;
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       Theme Chooser (CTkSegmentedButton)
-       Matches: corner_radius=6, border_width=2, pack(side="left", padx=5, pady=5)
-       ========================================================================= */
-    .segmented-btn {
-      display: inline-flex;
-      align-items: stretch;
-      background-color: var(--ctk-seg-bg);
-      border-radius: 6px;
-      padding: 2px;
-      height: 28px;
-      margin: 0 5px;
-      flex-shrink: 0;
-    }
-
-    .segmented-btn button {
-      appearance: none;
-      border: none;
-      outline: none;
-      background-color: var(--ctk-seg-unselected);
-      color: var(--ctk-seg-text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 400;
-      padding: 0 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.12s ease;
-    }
-
-    .segmented-btn button:hover {
-      background-color: var(--ctk-seg-unselected-hover);
-    }
-
-    .segmented-btn button.selected {
-      background-color: var(--ctk-seg-selected);
-    }
-
-    .segmented-btn button.selected:hover {
-      background-color: var(--ctk-seg-selected-hover);
-    }
-
-    /* =========================================================================
-       File Label (CTkLabel)
-       Matches: pack(padx=5, pady=5) centered in remaining space
-       ========================================================================= */
-    .file-label {
-      flex: 1;
-      text-align: center;
-      padding: 0 10px;
-      color: var(--ctk-label-text);
-      background: transparent;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    /* =========================================================================
-       Right Action Buttons Container
-       Matches: pack(side="right", padx=5, pady=5) for Save, Close file, Open
-       ========================================================================= */
-    .right-buttons {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 5px;
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       Standard Button (CTkButton)
-       Matches: corner_radius=6, border_width=0, width=100, height=28
-       ========================================================================= */
-    .ctk-btn {
-      appearance: none;
-      border: none;
-      outline: none;
-      border-radius: 6px;
-      width: 100px;
-      height: 28px;
-      background-color: var(--ctk-btn-bg);
-      color: var(--ctk-btn-text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 400;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.12s ease;
-      flex-shrink: 0;
-    }
-
-    .ctk-btn:hover {
-      background-color: var(--ctk-btn-hover);
-    }
-
-    .ctk-btn:active {
-      filter: brightness(0.95);
-    }
-
-    /* =========================================================================
-       Editor Textbox (CTkTextbox)
-       Matches: grid(column=0, row=1, sticky="nsew", padx=10, pady=10)
-       ========================================================================= */
-    .ctk-textbox {
-      flex: 1;
-      margin: 10px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: none;
-      outline: none;
-      resize: none;
-      background-color: var(--ctk-textbox-bg);
-      color: var(--ctk-textbox-text);
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.4;
-      user-select: text;
-      overflow-y: auto;
-    }
-
-    /* Custom Scrollbar matching CTkScrollbar (pill-shaped, border_spacing: 4) */
-    .ctk-textbox::-webkit-scrollbar {
-      width: 14px;
-      height: 14px;
-    }
-
-    .ctk-textbox::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .ctk-textbox::-webkit-scrollbar-thumb {
-      background-color: var(--ctk-scroll-thumb);
-      border-radius: 1000px;
-      border: 4px solid transparent;
-      background-clip: padding-box;
-    }
-
-    .ctk-textbox::-webkit-scrollbar-thumb:hover {
-      background-color: var(--ctk-scroll-thumb-hover);
-    }
-
-    .ctk-textbox::-webkit-scrollbar-corner {
-      background: transparent;
-    }
-
-    /* =========================================================================
-       Save Input Modal (CTkInputDialog / CTkToplevel)
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: var(--ctk-modal-backdrop);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-dialog {
-      width: 300px;
-      max-width: calc(100vw - 32px);
-      background-color: var(--ctk-bg);
-      border: 1px solid var(--ctk-modal-border);
-      border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-header {
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ctk-label-text);
-      border-bottom: 1px solid var(--ctk-modal-border);
-      opacity: 0.85;
-    }
-
-    .modal-body {
-      padding: 18px 20px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .modal-text {
-      font-size: 13px;
-      color: var(--ctk-label-text);
-      text-align: center;
-    }
-
-    /* CTkEntry */
-    .ctk-entry {
-      width: 100%;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 6px;
-      border: 2px solid var(--ctk-entry-border);
-      background-color: var(--ctk-entry-bg);
-      color: var(--ctk-entry-text);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-      user-select: text;
-    }
-
-    .ctk-entry::placeholder {
-      color: var(--ctk-entry-placeholder);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      width: 100%;
-      margin-top: 2px;
-    }
-
-    /* Hidden fallback file input */
-    #fallbackFileInput {
-      display: none;
-    }
-
-    /* Small-screen adaptation while keeping desktop identical */
-    @media (max-width: 560px) {
       .top-bar {
-        flex-wrap: wrap;
-        gap: 6px;
+        margin: 10px 10px 0 10px;
+        padding: 5px;
+        background-color: var(--ctk-frame-bg);
+        border-radius: 6px;
+        border: none;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
       }
+
+      .segmented-btn {
+        display: inline-flex;
+        align-items: stretch;
+        background-color: var(--ctk-seg-bg);
+        border-radius: 6px;
+        padding: 2px;
+        height: 28px;
+        margin: 0 5px;
+        flex-shrink: 0;
+      }
+
+      .segmented-btn button {
+        appearance: none;
+        border: none;
+        outline: none;
+        background-color: var(--ctk-seg-unselected);
+        color: var(--ctk-seg-text);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 400;
+        padding: 0 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.12s ease;
+      }
+
+      .segmented-btn button:hover {
+        background-color: var(--ctk-seg-unselected-hover);
+      }
+
+      .segmented-btn button.selected {
+        background-color: var(--ctk-seg-selected);
+      }
+
+      .segmented-btn button.selected:hover {
+        background-color: var(--ctk-seg-selected-hover);
+      }
+
       .file-label {
-        order: 3;
-        flex-basis: 100%;
-        padding: 2px 5px;
+        flex: 1;
+        text-align: center;
+        padding: 0 10px;
+        color: var(--ctk-label-text);
+        background: transparent;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
       }
+
       .right-buttons {
-        margin-left: auto;
-        gap: 6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 5px;
+        flex-shrink: 0;
       }
+
       .ctk-btn {
-        width: 82px;
+        appearance: none;
+        border: none;
+        outline: none;
+        border-radius: 6px;
+        width: 100px;
+        height: 28px;
+        background-color: var(--ctk-btn-bg);
+        color: var(--ctk-btn-text);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 400;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.12s ease;
+        flex-shrink: 0;
       }
-    }
-  </style>
-</head>
-<body>
-  <!-- Top Bar (CTkFrame) -->
-  <header class="top-bar">
-    <!-- Theme Chooser (CTkSegmentedButton) -->
-    <div class="segmented-btn" role="group" aria-label="Appearance Mode">
-      <button type="button" id="btnDark" data-mode="dark">Dark</button>
-      <button type="button" id="btnLight" data-mode="light">Light</button>
-    </div>
 
-    <!-- File Name Label (CTkLabel) -->
-    <div id="fileLabel" class="file-label" title=""></div>
+      .ctk-btn:hover {
+        background-color: var(--ctk-btn-hover);
+      }
 
-    <!-- Action Buttons (CTkButton) in exact left-to-right order matching Python's pack(side="right") -->
-    <div class="right-buttons">
-      <button type="button" id="openBtn" class="ctk-btn">Open</button>
-      <button type="button" id="closeBtn" class="ctk-btn">Close file</button>
-      <button type="button" id="saveBtn" class="ctk-btn">Save</button>
-    </div>
-  </header>
+      .ctk-btn:active {
+        filter: brightness(0.95);
+      }
 
-  <!-- Main Editor Area (CTkTextbox) -->
-  <textarea id="textbox" class="ctk-textbox" spellcheck="false" aria-label="Letter Editor"></textarea>
+      .ctk-textbox {
+        flex: 1;
+        margin: 10px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        resize: none;
+        background-color: var(--ctk-textbox-bg);
+        color: var(--ctk-textbox-text);
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.4;
+        user-select: text;
+        overflow-y: auto;
+      }
 
-  <!-- Hidden file input fallback for browsers/iframes without File System Access API -->
-  <input type="file" id="fallbackFileInput" accept=".txt,.let,.letter,*/*" />
+      .ctk-textbox::-webkit-scrollbar {
+        width: 14px;
+        height: 14px;
+      }
 
-  <!-- Custom CTkInputDialog Modal for Save -->
-  <div id="saveModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
-    <div class="modal-dialog">
-      <div id="saveModalTitle" class="modal-header">Save</div>
-      <div class="modal-body">
-        <label for="saveFileNameInput" class="modal-text">Enter file name</label>
-        <input type="text" id="saveFileNameInput" class="ctk-entry" autocomplete="off" />
-        <div class="modal-actions">
-          <button type="button" id="modalOkBtn" class="ctk-btn">Ok</button>
-          <button type="button" id="modalCancelBtn" class="ctk-btn">Cancel</button>
+      .ctk-textbox::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .ctk-textbox::-webkit-scrollbar-thumb {
+        background-color: var(--ctk-scroll-thumb);
+        border-radius: 1000px;
+        border: 4px solid transparent;
+        background-clip: padding-box;
+      }
+
+      .ctk-textbox::-webkit-scrollbar-thumb:hover {
+        background-color: var(--ctk-scroll-thumb-hover);
+      }
+
+      .ctk-textbox::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: var(--ctk-modal-backdrop);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-dialog {
+        width: 300px;
+        max-width: calc(100vw - 32px);
+        background-color: var(--ctk-bg);
+        border: 1px solid var(--ctk-modal-border);
+        border-radius: 8px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-header {
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ctk-label-text);
+        border-bottom: 1px solid var(--ctk-modal-border);
+        opacity: 0.85;
+      }
+
+      .modal-body {
+        padding: 18px 20px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .modal-text {
+        font-size: 13px;
+        color: var(--ctk-label-text);
+        text-align: center;
+      }
+
+      .ctk-entry {
+        width: 100%;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        border: 2px solid var(--ctk-entry-border);
+        background-color: var(--ctk-entry-bg);
+        color: var(--ctk-entry-text);
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        user-select: text;
+      }
+
+      .ctk-entry::placeholder {
+        color: var(--ctk-entry-placeholder);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        width: 100%;
+        margin-top: 2px;
+      }
+
+      #fallbackFileInput {
+        display: none;
+      }
+
+      @media (max-width: 560px) {
+        .top-bar {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .file-label {
+          order: 3;
+          flex-basis: 100%;
+          padding: 2px 5px;
+        }
+
+        .right-buttons {
+          margin-left: auto;
+          gap: 6px;
+        }
+
+        .ctk-btn {
+          width: 82px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top-bar">
+      <div class="segmented-btn" role="group" aria-label="Appearance Mode">
+        <button type="button" id="btnDark" data-mode="dark">Dark</button>
+        <button type="button" id="btnLight" data-mode="light">Light</button>
+      </div>
+
+      <div id="fileLabel" class="file-label" title=""></div>
+
+      <div class="right-buttons">
+        <button type="button" id="openBtn" class="ctk-btn">Open</button>
+        <button type="button" id="closeBtn" class="ctk-btn">Close file</button>
+        <button type="button" id="saveBtn" class="ctk-btn">Save</button>
+      </div>
+    </header>
+
+    <textarea
+      id="textbox"
+      class="ctk-textbox"
+      spellcheck="false"
+      aria-label="Letter Editor"
+    ></textarea>
+
+    <input type="file" id="fallbackFileInput" accept=".txt,.let,.letter,*/*" />
+
+    <div
+      id="saveModalBackdrop"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="saveModalTitle"
+    >
+      <div class="modal-dialog">
+        <div id="saveModalTitle" class="modal-header">Save</div>
+        <div class="modal-body">
+          <label for="saveFileNameInput" class="modal-text"
+            >Enter file name</label
+          >
+          <input
+            type="text"
+            id="saveFileNameInput"
+            class="ctk-entry"
+            autocomplete="off"
+          />
+          <div class="modal-actions">
+            <button type="button" id="modalOkBtn" class="ctk-btn">Ok</button>
+            <button type="button" id="modalCancelBtn" class="ctk-btn">
+              Cancel
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    (function () {
-      'use strict';
+    <script>
+      (function () {
+        "use strict";
 
-      // =======================================================================
-      // DOM Elements
-      // =======================================================================
-      const rootEl = document.documentElement;
-      const btnDark = document.getElementById('btnDark');
-      const btnLight = document.getElementById('btnLight');
-      const fileLabel = document.getElementById('fileLabel');
-      const openBtn = document.getElementById('openBtn');
-      const closeBtn = document.getElementById('closeBtn');
-      const saveBtn = document.getElementById('saveBtn');
-      const textbox = document.getElementById('textbox');
-      const fallbackFileInput = document.getElementById('fallbackFileInput');
+        const rootEl = document.documentElement;
+        const btnDark = document.getElementById("btnDark");
+        const btnLight = document.getElementById("btnLight");
+        const fileLabel = document.getElementById("fileLabel");
+        const openBtn = document.getElementById("openBtn");
+        const closeBtn = document.getElementById("closeBtn");
+        const saveBtn = document.getElementById("saveBtn");
+        const textbox = document.getElementById("textbox");
+        const fallbackFileInput = document.getElementById("fallbackFileInput");
 
-      // Modal Elements
-      const saveModalBackdrop = document.getElementById('saveModalBackdrop');
-      const saveFileNameInput = document.getElementById('saveFileNameInput');
-      const modalOkBtn = document.getElementById('modalOkBtn');
-      const modalCancelBtn = document.getElementById('modalCancelBtn');
+        const saveModalBackdrop = document.getElementById("saveModalBackdrop");
+        const saveFileNameInput = document.getElementById("saveFileNameInput");
+        const modalOkBtn = document.getElementById("modalOkBtn");
+        const modalCancelBtn = document.getElementById("modalCancelBtn");
 
-      // =======================================================================
-      // Application State
-      // =======================================================================
-      let currentFileHandle = null; // FileSystemFileHandle when supported
-      let currentFileName = null;   // Current file name string (acts like self.path)
-      let saveFeedbackTimer = null; // Timer for temporary " ✔" indicator
-      let modalResolve = null;      // Promise resolver for custom CTkInputDialog
+        let currentFileHandle = null; // FileSystemFileHandle when supported
+        let currentFileName = null; // Current file name string (acts like self.path)
+        let saveFeedbackTimer = null; // Timer for temporary " ✔" indicator
+        let modalResolve = null; // Promise resolver for custom CTkInputDialog
 
-      // File picker options matching Python filetypes
-      const FILE_PICKER_TYPES = [
-        {
-          description: 'Letter File',
-          accept: {
-            'text/plain': ['.txt', '.let', '.letter']
-          }
+        const FILE_PICKER_TYPES = [
+          {
+            description: "Letter File",
+            accept: {
+              "text/plain": [".txt", ".let", ".letter"],
+            },
+          },
+        ];
+
+        function setAppearanceMode(mode) {
+          const normalized = mode === "dark" ? "dark" : "light";
+          rootEl.setAttribute("data-theme", normalized);
+          btnDark.classList.toggle("selected", normalized === "dark");
+          btnLight.classList.toggle("selected", normalized === "light");
         }
-      ];
 
-      // =======================================================================
-      // Theme Management (matches ctk.set_appearance_mode / get_appearance_mode)
-      // =======================================================================
-      function setAppearanceMode(mode) {
-        const normalized = mode === 'dark' ? 'dark' : 'light';
-        rootEl.setAttribute('data-theme', normalized);
-        btnDark.classList.toggle('selected', normalized === 'dark');
-        btnLight.classList.toggle('selected', normalized === 'light');
-      }
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setAppearanceMode(prefersDark ? "dark" : "light");
 
-      // Default to user's system preference
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setAppearanceMode(prefersDark ? 'dark' : 'light');
+        btnDark.addEventListener("click", () => setAppearanceMode("dark"));
+        btnLight.addEventListener("click", () => setAppearanceMode("light"));
 
-      btnDark.addEventListener('click', () => setAppearanceMode('dark'));
-      btnLight.addEventListener('click', () => setAppearanceMode('light'));
-
-      // =======================================================================
-      // File Label Helpers
-      // =======================================================================
-      function setFileLabelText(text) {
-        fileLabel.textContent = text;
-        fileLabel.title = text;
-      }
-
-      function showSavedCheckmark() {
-        if (!currentFileName) return;
-        if (saveFeedbackTimer) {
-          clearTimeout(saveFeedbackTimer);
+        function setFileLabelText(text) {
+          fileLabel.textContent = text;
+          fileLabel.title = text;
         }
-        setFileLabelText(currentFileName + ' ✔');
-        saveFeedbackTimer = setTimeout(() => {
-          if (currentFileName) {
-            setFileLabelText(currentFileName);
+
+        function showSavedCheckmark() {
+          if (!currentFileName) return;
+          if (saveFeedbackTimer) {
+            clearTimeout(saveFeedbackTimer);
           }
-          saveFeedbackTimer = null;
-        }, 1000);
-      }
-
-      // =======================================================================
-      // Fallback Download Helper (Blob + <a download>)
-      // =======================================================================
-      function downloadTextFile(filename, content) {
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      // =======================================================================
-      // Open File (open_button_func)
-      // =======================================================================
-      async function openFile() {
-        // Try File System Access API first for direct read/write support
-        if (typeof window.showOpenFilePicker === 'function') {
-          try {
-            const [handle] = await window.showOpenFilePicker({
-              types: FILE_PICKER_TYPES,
-              excludeAcceptAllOption: false,
-              multiple: false
-            });
-            if (handle) {
-              const file = await handle.getFile();
-              const text = await file.text();
-              currentFileHandle = handle;
-              currentFileName = file.name;
-              textbox.value = text;
+          setFileLabelText(currentFileName + " ✔");
+          saveFeedbackTimer = setTimeout(() => {
+            if (currentFileName) {
               setFileLabelText(currentFileName);
             }
-            return;
-          } catch (err) {
-            // User cancelled the dialog
-            if (err && err.name === 'AbortError') {
-              return;
-            }
-            // Otherwise (e.g. SecurityError in iframe), fall through to <input type="file">
-          }
+            saveFeedbackTimer = null;
+          }, 1000);
         }
 
-        // Fallback: hidden file input
-        fallbackFileInput.value = '';
-        fallbackFileInput.click();
-      }
-
-      fallbackFileInput.addEventListener('change', (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          currentFileHandle = null;
-          currentFileName = file.name;
-          textbox.value = typeof e.target.result === 'string' ? e.target.result : '';
-          setFileLabelText(currentFileName);
-        };
-        reader.readAsText(file, 'utf-8');
-      });
-
-      // =======================================================================
-      // Custom CTkInputDialog Modal ("Save" / "Enter file name")
-      // =======================================================================
-      function openSaveNameDialog() {
-        return new Promise((resolve) => {
-          modalResolve = resolve;
-          saveFileNameInput.value = '';
-          saveModalBackdrop.classList.add('open');
-          setTimeout(() => saveFileNameInput.focus(), 0);
-        });
-      }
-
-      function closeSaveNameDialog(result) {
-        saveModalBackdrop.classList.remove('open');
-        const resolver = modalResolve;
-        modalResolve = null;
-        if (resolver) {
-          resolver(result);
+        function downloadTextFile(filename, content) {
+          const blob = new Blob([content], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        textbox.focus();
-      }
 
-      modalOkBtn.addEventListener('click', () => {
-        closeSaveNameDialog(saveFileNameInput.value.trim());
-      });
-
-      modalCancelBtn.addEventListener('click', () => {
-        closeSaveNameDialog(null);
-      });
-
-      saveFileNameInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          closeSaveNameDialog(saveFileNameInput.value.trim());
-        } else if (e.key === 'Escape') {
-          e.preventDefault();
-          closeSaveNameDialog(null);
-        }
-      });
-
-      saveModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === saveModalBackdrop) {
-          closeSaveNameDialog(null);
-        }
-      });
-
-      // =======================================================================
-      // Save File (save_button_func)
-      // =======================================================================
-      async function saveFile() {
-        const content = textbox.value;
-
-        // Case 1: File is already open
-        if (currentFileName) {
-          if (currentFileHandle) {
+        async function openFile() {
+          if (typeof window.showOpenFilePicker === "function") {
             try {
-              const writable = await currentFileHandle.createWritable();
-              await writable.write(content);
-              await writable.close();
-              showSavedCheckmark();
+              const [handle] = await window.showOpenFilePicker({
+                types: FILE_PICKER_TYPES,
+                excludeAcceptAllOption: false,
+                multiple: false,
+              });
+              if (handle) {
+                const file = await handle.getFile();
+                const text = await file.text();
+                currentFileHandle = handle;
+                currentFileName = file.name;
+                textbox.value = text;
+                setFileLabelText(currentFileName);
+              }
               return;
             } catch (err) {
-              if (err && err.name === 'AbortError') {
+              if (err && err.name === "AbortError") {
                 return;
               }
-              // Fall back to download if write permission was denied or failed
             }
           }
-          downloadTextFile(currentFileName, content);
-          showSavedCheckmark();
-          return;
+
+          fallbackFileInput.value = "";
+          fallbackFileInput.click();
         }
 
-        // Case 2: No file open -> prompt with CTkInputDialog
-        const enteredName = await openSaveNameDialog();
-        if (!enteredName) {
-          return;
+        fallbackFileInput.addEventListener("change", (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            currentFileHandle = null;
+            currentFileName = file.name;
+            textbox.value =
+              typeof e.target.result === "string" ? e.target.result : "";
+            setFileLabelText(currentFileName);
+          };
+          reader.readAsText(file, "utf-8");
+        });
+
+        function openSaveNameDialog() {
+          return new Promise((resolve) => {
+            modalResolve = resolve;
+            saveFileNameInput.value = "";
+            saveModalBackdrop.classList.add("open");
+            setTimeout(() => saveFileNameInput.focus(), 0);
+          });
         }
 
-        // Append defaultextension=".txt" if no extension was provided
-        const suggestedName = enteredName.includes('.') ? enteredName : enteredName + '.txt';
+        function closeSaveNameDialog(result) {
+          saveModalBackdrop.classList.remove("open");
+          const resolver = modalResolve;
+          modalResolve = null;
+          if (resolver) {
+            resolver(result);
+          }
+          textbox.focus();
+        }
 
-        if (typeof window.showSaveFilePicker === 'function') {
-          try {
-            const handle = await window.showSaveFilePicker({
-              suggestedName: suggestedName,
-              types: FILE_PICKER_TYPES,
-              excludeAcceptAllOption: false
-            });
-            if (handle) {
-              const writable = await handle.createWritable();
-              await writable.write(content);
-              await writable.close();
-              currentFileHandle = handle;
-              currentFileName = handle.name;
-              setFileLabelText(currentFileName);
+        modalOkBtn.addEventListener("click", () => {
+          closeSaveNameDialog(saveFileNameInput.value.trim());
+        });
+
+        modalCancelBtn.addEventListener("click", () => {
+          closeSaveNameDialog(null);
+        });
+
+        saveFileNameInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            closeSaveNameDialog(saveFileNameInput.value.trim());
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            closeSaveNameDialog(null);
+          }
+        });
+
+        saveModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === saveModalBackdrop) {
+            closeSaveNameDialog(null);
+          }
+        });
+
+        async function saveFile() {
+          const content = textbox.value;
+
+          if (currentFileName) {
+            if (currentFileHandle) {
+              try {
+                const writable = await currentFileHandle.createWritable();
+                await writable.write(content);
+                await writable.close();
+                showSavedCheckmark();
+                return;
+              } catch (err) {
+                if (err && err.name === "AbortError") {
+                  return;
+                }
+              }
             }
+            downloadTextFile(currentFileName, content);
+            showSavedCheckmark();
             return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') {
+          }
+
+          const enteredName = await openSaveNameDialog();
+          if (!enteredName) {
+            return;
+          }
+
+          const suggestedName = enteredName.includes(".")
+            ? enteredName
+            : enteredName + ".txt";
+
+          if (typeof window.showSaveFilePicker === "function") {
+            try {
+              const handle = await window.showSaveFilePicker({
+                suggestedName: suggestedName,
+                types: FILE_PICKER_TYPES,
+                excludeAcceptAllOption: false,
+              });
+              if (handle) {
+                const writable = await handle.createWritable();
+                await writable.write(content);
+                await writable.close();
+                currentFileHandle = handle;
+                currentFileName = handle.name;
+                setFileLabelText(currentFileName);
+              }
               return;
+            } catch (err) {
+              if (err && err.name === "AbortError") {
+                return;
+              }
             }
-            // Fall through to Blob download if blocked/unsupported
           }
+
+          downloadTextFile(suggestedName, content);
+          currentFileHandle = null;
+          currentFileName = suggestedName;
+          setFileLabelText(currentFileName);
         }
 
-        // Fallback download
-        downloadTextFile(suggestedName, content);
-        currentFileHandle = null;
-        currentFileName = suggestedName;
-        setFileLabelText(currentFileName);
-      }
-
-      // =======================================================================
-      // Close File (close_button_func)
-      // =======================================================================
-      function closeFile() {
-        if (saveFeedbackTimer) {
-          clearTimeout(saveFeedbackTimer);
-          saveFeedbackTimer = null;
-        }
-        textbox.value = '';
-        currentFileHandle = null;
-        currentFileName = null;
-        setFileLabelText('');
-      }
-
-      // =======================================================================
-      // Event Listeners & Shortcuts
-      // =======================================================================
-      openBtn.addEventListener('click', openFile);
-      closeBtn.addEventListener('click', closeFile);
-      saveBtn.addEventListener('click', saveFile);
-
-      // Bind Ctrl+S (and Cmd+S on macOS)
-      window.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-          e.preventDefault();
-          // Avoid opening duplicate modals if already open
-          if (!saveModalBackdrop.classList.contains('open')) {
-            saveFile();
+        function closeFile() {
+          if (saveFeedbackTimer) {
+            clearTimeout(saveFeedbackTimer);
+            saveFeedbackTimer = null;
           }
+          textbox.value = "";
+          currentFileHandle = null;
+          currentFileName = null;
+          setFileLabelText("");
         }
-      });
-    })();
-  </script>
-</body>
+
+        openBtn.addEventListener("click", openFile);
+        closeBtn.addEventListener("click", closeFile);
+        saveBtn.addEventListener("click", saveFile);
+
+        window.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+            if (!saveModalBackdrop.classList.contains("open")) {
+              saveFile();
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
