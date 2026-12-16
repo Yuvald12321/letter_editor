@@ -1,6 +1,6 @@
 {
-  "name": "Letter Editor Web",
-  "short_name": "Letter Editor",
+  "name": "The letter editor web",
+  "short_name": "Letter Editor Web",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
